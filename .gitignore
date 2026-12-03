@@ -1,0 +1,12 @@
+# Your own data never goes in the repository.
+my-config.json
+*-config.json
+!config/example-config.json
+out/
+*.xlsx
+*.gsheet
+alert*.txt
+*.local.*
+.DS_Store
+__pycache__/
+node_modules/
