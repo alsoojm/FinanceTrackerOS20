@@ -1,0 +1,89 @@
+{
+  "_comment": "Copy this file to my-config.json, change the values, then run: python3 workbook/build_workbook.py my-config.json. Every amount is per month (one pay cycle) in your home currency.",
+  "currency": "USD",
+  "time_zone": "America/New_York",
+  "planning_salary": 5600,
+  "salary_day": 25,
+  "last_payday": "2026-11-25",
+  "card_limit": 5000,
+  "low_current_account": 500,
+  "subject_marker": "Bank alert",
+  "fx": { "EUR": 1.10, "GBP": 1.30 },
+  "accounts": {
+    "card": { "words": ["CARD", "CREDIT", "VISA"], "endings": [] }
+  },
+  "emergency": {
+    "per_cycle": 300,
+    "already_saved": 1200,
+    "cash_held_elsewhere": 0,
+    "target_months": 3,
+    "target_date": "2028-06-30"
+  },
+  "free_cash": {
+    "target": 8000,
+    "target_date": "2027-06-30"
+  },
+  "payday_transfer": {
+    "label": "Payday: move to the kids' account",
+    "amount": 0
+  },
+  "bills": [
+    { "name": "Rent", "amount": 1600, "day": 1, "category": "Rent or mortgage" },
+    { "name": "Car loan", "amount": 320, "day": 26, "category": "Loan payments", "taken_on_payday": false },
+    { "name": "Phone and internet", "amount": 110, "day": 5, "category": "Phone & internet" },
+    { "name": "Streaming and apps", "amount": 45, "day": 12, "category": "Subscriptions" }
+  ],
+  "categories": [
+    { "name": "Rent or mortgage", "bucket": "Fixed", "group": "Fixed", "monthly": 1600 },
+    { "name": "Loan payments", "bucket": "Fixed", "group": "Fixed", "monthly": 320 },
+    { "name": "Utilities", "bucket": "Fixed", "group": "Fixed", "monthly": 180 },
+    { "name": "Phone & internet", "bucket": "Fixed", "group": "Fixed", "monthly": 110, "tag": "Bill or subscription" },
+    { "name": "Subscriptions", "bucket": "Fixed", "group": "Fixed", "monthly": 45 },
+    { "name": "Insurance", "bucket": "Fixed", "group": "Fixed", "monthly": 140 },
+    { "name": "Childcare & school", "bucket": "Fixed", "group": "Fixed", "monthly": 0 },
+    { "name": "Groceries", "bucket": "Day to day", "group": "Groceries", "monthly": 650, "tag": "Groceries" },
+    { "name": "Restaurants & cafes", "bucket": "Day to day", "group": "Eating out", "monthly": 220, "tag": "Restaurants" },
+    { "name": "Food delivery", "bucket": "Day to day", "group": "Eating out", "monthly": 120, "tag": "Food delivery" },
+    { "name": "Online shopping", "bucket": "Day to day", "group": "Shopping", "monthly": 150, "tag": "Shopping" },
+    { "name": "Clothing", "bucket": "Day to day", "group": "Shopping", "monthly": 80, "tag": "Clothing" },
+    { "name": "Fuel & transport", "bucket": "Day to day", "group": "Transport", "monthly": 200, "tag": "Fuel and transport" },
+    { "name": "Leisure & hobbies", "bucket": "Day to day", "group": "Fun", "monthly": 150, "tag": "Fun and hobbies" },
+    { "name": "Kids & family", "bucket": "Day to day", "group": "Kids and family", "monthly": 120, "tag": "Kids and family" },
+    { "name": "Health & grooming", "bucket": "Day to day", "group": "Personal care", "monthly": 80, "tag": "Personal care" },
+    { "name": "Charity & giving", "bucket": "Day to day", "group": "Giving", "monthly": 50, "tag": "Giving" },
+    { "name": "Cash withdrawals", "bucket": "Day to day", "group": "Other", "monthly": 80, "tag": "Cash" },
+    { "name": "Other / unclassified", "bucket": "Day to day", "group": "Other", "monthly": 60, "tag": "Other" },
+    { "name": "Salary", "bucket": "Not tracked", "group": "Not tracked", "monthly": 0 },
+    { "name": "Transfer to savings", "bucket": "Not tracked", "group": "Not tracked", "monthly": 0 },
+    { "name": "Transfer from savings", "bucket": "Not tracked", "group": "Not tracked", "monthly": 0 },
+    { "name": "Card payment", "bucket": "Not tracked", "group": "Not tracked", "monthly": 0 },
+    { "name": "Other transfer", "bucket": "Not tracked", "group": "Not tracked", "monthly": 0 },
+    { "name": "Bank fees", "bucket": "Not tracked", "group": "Not tracked", "monthly": 0 }
+  ],
+  "funds": [
+    { "name": "Travel", "monthly": 200, "opening": 0, "tag": "Travel (fund)" },
+    { "name": "Gifts", "monthly": 100, "opening": 0, "tag": "Gifts (fund)" },
+    { "name": "Medical", "monthly": 50, "opening": 0, "tag": "Medical (fund)" },
+    { "name": "Car maintenance", "monthly": 60, "opening": 0, "tag": "Car repairs (fund)" },
+    { "name": "Home maintenance", "monthly": 50, "opening": 0, "tag": "Home repairs (fund)" },
+    { "name": "Big purchases", "monthly": 100, "opening": 0, "tag": "Big purchase (fund)" }
+  ],
+  "occasions_fund": "Gifts",
+  "fund_labels": { "Car maintenance": "Car", "Home maintenance": "Home", "Big purchases": "Big buys" },
+  "occasions": [
+    { "date": "2027-02-14", "what": "Valentine's Day", "amount": 80 },
+    { "date": "2027-12-20", "what": "Year-end holidays", "amount": 400 }
+  ],
+  "merchants": [
+    { "pattern": "AMAZON", "category": "Online shopping", "ask": true, "note": "Could be gifts or big purchases too" },
+    { "pattern": "WHOLE FOODS", "category": "Groceries" },
+    { "pattern": "UBER EATS", "category": "Food delivery" },
+    { "pattern": "UBER", "category": "Fuel & transport" },
+    { "pattern": "NETFLIX", "category": "Subscriptions" },
+    { "pattern": "SPOTIFY", "category": "Subscriptions" },
+    { "pattern": "STARBUCKS", "category": "Restaurants & cafes" },
+    { "pattern": "SHELL", "category": "Fuel & transport" },
+    { "pattern": "ATM", "category": "Cash withdrawals" }
+  ],
+  "extra_balance_columns": ["Kids' account", "Cash at home"]
+}
